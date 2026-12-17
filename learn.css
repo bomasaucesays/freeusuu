@@ -1,0 +1,65 @@
+body{--blue:#116eee;--ink:#172a49;--paper:#f5f7fb;color:var(--ink);background:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{height:76px;min-height:0;flex-wrap:nowrap;gap:40px;padding:0 max(4%,calc((100% - 1120px)/2));border-bottom:1px solid #e3e8f1;background:white}
+header .logo{width:119px;height:auto;background:none;border-radius:0;display:block}header .logo img{width:100%;display:block}
+nav,.actions,nav button,#courses,#sound{display:flex;align-items:center}nav{height:100%;margin-right:auto;gap:22px}header button,header a.studio{border:0;background:transparent;color:#48607c;padding:8px;font-size:15px;text-decoration:none}
+nav button,#progress{font-size:16px;gap:8px;height:100%;border-radius:0;border-bottom:3px solid transparent;padding:4px 5px 0}
+nav .chosen,nav .selected,nav .selected:hover:not(:disabled){background:white;color:var(--blue);border-color:var(--blue)}
+.actions{gap:10px}#courses{gap:13px;text-align:left}#courses h3{font-size:15px;color:var(--ink)}#courses .small{font-size:12px;font-weight:400}#courses span{font-size:20px}#sound{border-radius:50%;color:var(--blue)}#sound[aria-pressed=false]{color:#798598}
+button:hover:not(:disabled),aside .active,.tile,#chooser a:hover{color:#075cca;background:#eaf3ff;border-color:#abcfff}
+.primary,.selected,.levels button.active,.primary:hover:not(:disabled),.selected:hover:not(:disabled){background:var(--blue);border-color:var(--blue);color:white}
+button:focus-visible,input:focus-visible{outline-color:#80b8ff}main{max-width:1130px;padding:36px 32px}.layout{grid-template-columns:minmax(0,1fr) 300px;gap:38px;align-items:start}
+aside{grid-column:2;grid-row:1;padding:20px;background:white;border-radius:18px;border:1px solid #e3e9f2;max-height:calc(100vh - 60px);top:22px;scrollbar-width:thin}#list{grid-column:1;grid-row:1}.summary{display:grid;grid-template-columns:1fr auto;align-items:center;margin-bottom:20px}.summary strong{font-size:21px}.summary>span:first-of-type{color:var(--blue);font-weight:700}
+.summary progress{grid-column:1/-1;width:100%;height:9px;appearance:none;border:0;border-radius:10px;overflow:hidden;margin:12px 0 7px;background:#e8eef8}progress::-webkit-progress-bar{background:#e8eef8}progress::-webkit-progress-value,.stage .progress>div{background:var(--blue);border-radius:10px}#count{grid-column:1/-1}.levels button{padding:9px 5px;border-color:#dbe4f3}aside .search{width:100%;border:1px solid #dae2ef;background:#f8faff;border-radius:12px;padding:11px;margin:0 0 14px}aside .tag{padding:18px 10px 12px}
+.tag,summary,.blank{color:#42628b;letter-spacing:.5px}#chapters button{font-size:15px}#chapters span{font-size:13px;font-weight:400}
+.banner{background:#126bea;padding:26px 28px;border-radius:20px;margin-bottom:30px;isolation:isolate}.banner:before,.banner:after{content:"";position:absolute;z-index:-1;right:-60px;top:-105px;width:230px;height:230px;transform:rotate(32deg);border-radius:45% 45% 8% 45%;background:#ffffff12}.banner:after{right:60px;top:52%;background:#ffffff0d}.banner h2{font-size:26px;margin:7px 0}.banner p,.banner .tag{color:#eef6ff}.banner button{color:#075ed2;border:0;border-radius:30px;padding:12px 23px}.banner>div{min-width:0;overflow-wrap:anywhere}
+#list>.line{margin:0 2px 18px}.lesson{position:relative;gap:18px;border:1px solid #e2e8f2;padding:18px 20px;margin:0 0 14px;border-radius:18px;box-shadow:0 2px 3px #223a5e06}.lesson img,.lesson .tile{width:62px;height:62px;border-radius:50%;background:#ebf3ff}.lesson:not(:last-child):after{position:absolute;content:"";width:3px;background:#d4deed;left:50px;top:100%;height:16px}.lesson .status,.lesson .tag{color:#0a63db}.lesson .status{font-size:14px;background:#edf5ff;border-radius:30px;padding:8px 14px}.lesson .complete{color:#067c59;background:#e3faf1}.lesson b{font-size:19px;line-height:1.55}.lesson small{color:#536785;font-size:14px}.lesson .tag{font-size:11px}
+.stage .panel,dialog{border:1px solid #dee6f2;border-radius:22px}.stage footer{background:var(--paper);gap:10px;z-index:2}.stage footer button,.opts button.primary{border-radius:32px;padding:12px 26px}.quote,.slots,tr:nth-child(odd){background:#f1f6fc}.quote{border-color:#67aaff}#msg.good{color:#08694a;background:#dcf8ef}#msg.bad{color:#a8233e;background:#ffebef}#msg:not(:empty){border-radius:16px;padding:20px}.independent{display:block;text-align:center;padding:0 0 24px;color:#586b83}body:has(.stage) .independent{display:none}
+@media(max-width:950px){header{gap:12px;padding:0 3%}nav{gap:9px}nav button,#progress{font-size:14px;gap:4px}.actions{gap:2px}.layout{grid-template-columns:minmax(0,1fr) 240px;gap:18px}main{padding:20px 3%}.lesson{gap:12px}.lesson .status{background:transparent;padding:0}.banner{flex-wrap:wrap}}
+@media(max-width:800px){header{height:auto;flex-wrap:wrap;padding:9px 4% 0;gap:2px;justify-content:space-between}header .logo{width:92px;height:auto}nav{width:100%;height:48px;order:3;justify-content:space-around}nav button,#progress{font-size:14px}#courses{gap:3px;padding:4px}#courses h3{font-size:13px}#courses .small{font-size:10px}#courses span{font-size:14px}.layout{display:block}aside{position:static;padding:13px;margin:0 0 16px;max-height:none;overflow:visible}.summary{margin-bottom:10px}.summary strong{font-size:17px}.summary progress{margin:6px 0}aside .tag{display:none}aside .search{margin:0 0 10px;padding:8px}.levels{display:flex}#chapters{display:flex;overflow:auto;gap:6px;padding-top:6px}#chapters button{white-space:nowrap;gap:7px;font-size:13px;flex-shrink:0;width:auto;padding:7px 9px;margin:0}#list .banner{padding:19px;margin-bottom:20px;align-items:flex-start;gap:12px}.banner h2{font-size:21px}.banner button{padding:9px 18px}.lesson{padding:14px 12px;gap:10px}.lesson img,.lesson .tile{width:40px;height:40px}.lesson:not(:last-child):after{left:31px}.lesson b{font-size:16px}.lesson .status{font-size:12px}.lesson small{font-size:13px}header a.studio,#sound{padding:6px}.stage footer button{padding:10px 16px}#list .line h2{font-size:19px}}
+@media(max-width:400px){header .logo{width:74px}nav svg{width:17px}nav{gap:2px}#courses .small{display:none}#courses h3{max-width:120px}.actions{gap:0}#courses span{display:none}}
+.flag{width:28px;height:21px;border-radius:4px;box-shadow:0 0 0 1px #172a4920;flex:none;display:block}
+#courses .small{display:block;color:#54647a;font-size:12px;white-space:nowrap}#courses{gap:9px}#courses h3{line-height:1.2}
+#chooser #catalog a{display:flex;align-items:center;gap:14px;padding:13px 10px}
+#catalog [aria-current]::after{content:"✓";margin-left:auto;color:var(--blue);font-weight:bold}
+nav.flags{justify-content:safe center;gap:6px;overflow-x:auto;background:white;height:auto;width:100%;padding:5px 8px;border-bottom:1px solid #e1e8f3}
+.flags a{display:grid;place-items:center;flex:none;width:46px;height:38px;border-radius:10px;border:2px solid transparent}
+.flags a:hover{background:#edf5ff}.flags a[aria-current]{background:#e8f3ff;border-color:var(--blue)}
+body:has(.stage) .flags{display:none}
+@media(max-width:600px){nav.flags{gap:2px}.flags a{width:36px;height:34px}.flags .flag{width:24px;height:18px}#courses .small{font-size:10px}#courses{gap:6px}#courses .flag{width:24px;height:18px}header .logo{width:76px}}
+@media(min-width:900px){
+ main:has(.lesson-columns){max-width:1390px;padding-inline:3vw}
+ .stage:has(.lesson-columns){max-width:none;width:100%}
+ .lesson-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:24px;margin-top:22px}
+ .stage .lesson-columns>.panel,.responses{margin:0;padding:clamp(18px,2.1vw,32px);border:1px solid #dee6f2;border-radius:22px;background:#fff;min-width:0;overflow-wrap:anywhere}
+ .responses{position:sticky;top:18px}
+ .responses #body{margin:0;overflow-x:auto}
+ .responses .opts:first-child{margin-top:0}
+ .responses .opts button,.responses .stack button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .responses .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .responses .gap,.responses textarea,.responses img{max-width:100%}
+ .stage .responses footer{display:flex;flex-wrap:wrap;background:white;margin:0;padding:0;gap:10px}
+ .stage .responses:has(#body) footer,.stage .responses:has(#msg:not(:empty)) footer{margin-top:20px;padding-top:18px;border-top:1px solid #e3eaf5}
+ .stage .responses footer button{padding:10px 15px}
+ .responses footer .row{gap:7px}
+ .responses footer #go{margin-left:auto}
+ .lesson-columns h1{font-size:clamp(22px,2vw,29px)}
+}
+@media(max-width:899px){.responses:has(#body){background:white;border:1px solid #dee6f2;border-radius:18px;padding:14px}.stage .responses:has(#body) footer{background:white;flex-wrap:wrap}}
+#theme{display:grid;place-items:center;color:var(--blue);border-radius:50%;padding:7px}
+@media(max-width:480px){header .logo{width:64px}#theme,#sound,header a.studio{padding:4px}#courses{gap:4px}#courses h3{max-width:88px;overflow-wrap:anywhere}#theme svg,#sound svg{width:18px}}
+@media(max-width:355px){header .logo{width:52px}#courses .flag{width:19px;height:15px}}
+html[data-theme=dark]{color-scheme:dark;background:#101827}
+[data-theme=dark] body{--paper:#101827;--ink:#f0f5ff;--blue:#8ebeff;--surface:#19263c;--edge:#354865;background:var(--paper);color:var(--ink)}
+[data-theme=dark] :is(header,nav.flags,.lesson,aside,dialog,.responses,.stage .panel,.stage .responses footer,button,input,textarea,.search,details,table,td,th,code){background:var(--surface);color:var(--ink);border-color:var(--edge)}
+[data-theme=dark] :is(small,.small,.muted,.tag,summary,.lesson small,.lesson .tag,.independent,#courses .small,.note,.blank,.phrase){color:#bfd1eb}
+[data-theme=dark] :is(.quote,.slots,.tile,.lesson .status,.flags a:hover,.flags a[aria-current],aside .active,button:hover:not(:disabled),#chooser a:hover,.keys button,.gap,dialog code){background:#243c60;color:#e3efff;border-color:#49658d}
+[data-theme=dark] :is(.primary,.selected,.levels button.active,.primary:hover:not(:disabled),.selected:hover:not(:disabled)){color:white;background:#185fc7;border-color:#73aaff}
+[data-theme=dark] nav :is(.chosen,.selected){color:var(--blue);background:var(--surface);border-bottom-color:var(--blue)}
+[data-theme=dark] .banner button{color:#1356ac;background:white}
+[data-theme=dark] .banner .tag{color:white}
+[data-theme=dark] #msg.good{color:#b4f7d8;background:#104435}
+[data-theme=dark] #msg.bad,[data-theme=dark] #transferError{color:#ffced8;background:#542536}
+[data-theme=dark] .lesson .complete{color:#a1eccb;background:#154137}
+[data-theme=dark] .lesson:after{background:var(--edge)}
+[data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder{color:#afc2dc}
+[data-theme=dark] .logo{background:none}
