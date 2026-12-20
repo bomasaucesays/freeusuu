@@ -2,9 +2,11 @@
  function ensureListen(){
   const body=document.querySelector('#body');if(!body||!document.querySelector('#go'))return;
   const q=lessons[li]?.tasks[idx];if(!q)return;
-  const keys=[q.sentence,q.entity,q.question,q.solution];
-  for(const key of keys){const src=D[key]?.a;if(!src||[...body.querySelectorAll('[data-sound]')].some(b=>b.dataset.sound===src))continue;
-   const b=document.createElement('button');b.type='button';b.className='play';b.dataset.sound=src;b.textContent=document.documentElement.lang==='nl'?'▶ Luister':'▶ Listen';body.prepend(b);break;
+  const keys=[q.sentence,q.entity,q.question,q.solution,...(q.entities||[]),...(q.script||[]).map(r=>r.line)];
+  const existing=new Set([...body.querySelectorAll('[data-sound]')].map(b=>b.dataset.sound));
+  for(const key of keys){const src=D[key]?.a;if(!src||existing.has(src))continue;
+   existing.add(src);const b=document.createElement('button');b.type='button';b.className='play';b.dataset.sound=src;
+   b.textContent=(document.documentElement.lang==='nl'?'▶ Luister':'▶ Listen')+(keys.filter(Boolean).length>1&&D[key].ru?' · '+plain(D[key].ru):'');body.prepend(b);
   }
  }
  new MutationObserver(ensureListen).observe(app,{childList:true,subtree:true});ensureListen();
