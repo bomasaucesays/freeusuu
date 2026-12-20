@@ -1,5 +1,5 @@
-const root='/freeusuu/',shell='freeusuu-shell-3',core='freeusuu-courses-1';
-const common='index.html en.html catalog.js learn.css?v=5 learn.js?v=7 install.js manifest.webmanifest app-192.png app-512.png freeusuu.png icon.svg?v=busuu1 right.mp3 wrong.mp3 data.js course.js course-en.js recovered/ru.js'.split(' ').concat('ru nl pl tr sa kr cn jp pt it fr de es gb'.split(' ').map(x=>'flags/'+x+'.svg'));
+const root='/freeusuu/',shell='freeusuu-shell-4',core='freeusuu-courses-1';
+const common='index.html en.html catalog.js learn.css?v=5 learn.js?v=8 install.js manifest.webmanifest app-192.png app-512.png freeusuu.png icon.svg?v=busuu1 right.mp3 wrong.mp3 data.js course.js course-en.js recovered/ru.js'.split(' ').concat('ru nl pl tr sa kr cn jp pt it fr de es gb'.split(' ').map(x=>'flags/'+x+'.svg'));
 self.addEventListener('install',e=>e.waitUntil((async()=>{await (await caches.open(shell)).addAll(common.map(x=>root+x));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
@@ -21,4 +21,5 @@ self.addEventListener('fetch',e=>{
  return Response.error()}
  })())
 })
+
 
